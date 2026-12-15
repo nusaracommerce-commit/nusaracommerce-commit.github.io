@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NusaraCommerce · Printables for kids, parents and homeschoolers</title>
-<meta name="description" content="Printable activity books, sensory and routine resources, maths centers and Excel trackers for kids, parents, homeschoolers and teachers.">
+<title>Kids Printables, Visual Schedules &amp; Homeschool Trackers | NusaraCommerce</title>
+<meta name="description" content="Printable kids activity books, sensory visual schedule cards, dyscalculia math centers and Excel homeschool trackers. Instant digital downloads on Etsy and Gumroad.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nusaracommerce-commit.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1f7a7a">
@@ -18,6 +19,29 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nusaracommerce-commit.github.io/#org",
+      "name": "NusaraCommerce",
+      "url": "https://nusaracommerce-commit.github.io/",
+      "logo": "https://nusaracommerce-commit.github.io/favicon.svg",
+      "sameAs": ["https://www.etsy.com/shop/NusaraCommerce", "https://nusara.gumroad.com/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nusaracommerce-commit.github.io/#website",
+      "name": "NusaraCommerce",
+      "url": "https://nusaracommerce-commit.github.io/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://nusaracommerce-commit.github.io/#org"}
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="hero">
@@ -72,7 +96,7 @@
   </section>
   <section id="kids-activity-books">
     <h2>Kids Activity Books</h2>
-    <p class="blurb">Story-based activity books and printables for young learners.</p>
+    <p class="blurb">Story-based printable activity books for preschool and early elementary kids: counting, tracing, mazes and early reading.</p>
     <div class="grid">
       <article class="card">
         <img src="https://public-files.gumroad.com/8m656sf3zfqsn53c7jzw469m0r4a" alt="Science Lab Notebook cover" loading="lazy" width="600" height="600">
@@ -133,7 +157,7 @@
   </section>
   <section id="special-needs-learning">
     <h2>Special Needs Learning</h2>
-    <p class="blurb">Sensory, routine and maths resources for children who learn differently.</p>
+    <p class="blurb">Sensory diet cards, visual schedules and dyscalculia math resources for children with autism, ADHD and other learning differences.</p>
     <div class="grid">
       <article class="card">
         <img src="https://public-files.gumroad.com/p7woiqwbb40sl404d0da11y3ejmv" alt="Math Progress Tracker (Excel) cover" loading="lazy" width="600" height="600">
@@ -183,7 +207,7 @@
   </section>
   <section id="excel-trackers">
     <h2>Excel Trackers</h2>
-    <p class="blurb">Simple spreadsheets for home learning and family routines.</p>
+    <p class="blurb">Simple Excel spreadsheets for homeschool attendance, hours and family routines.</p>
     <div class="grid">
       <article class="card">
         <img src="https://public-files.gumroad.com/9jpaob0zl9k78rcr9gi2kbq3ot59" alt="Homeschool Hours and Attendance Tracker (Excel) cover" loading="lazy" width="600" height="600">
@@ -211,7 +235,7 @@
   </section>
   <section id="teacher-tools">
     <h2>Teacher Tools</h2>
-    <p class="blurb">Classroom behavior resources for teachers and tutors.</p>
+    <p class="blurb">Classroom behavior management printables and trackers for teachers and tutors.</p>
     <div class="grid">
       <article class="card">
         <img src="https://public-files.gumroad.com/steb7o86lcin1qqivhtari8jfq9k" alt="Classroom Behavior Tracker (Excel + PDF) cover" loading="lazy" width="600" height="600">
@@ -247,5 +271,52 @@
     <p>© 2026 NusaraCommerce</p>
   </div>
 </footer>
+<script>
+/* Builds Product structured data (JSON-LD) from the product cards above,
+   so the cards stay the only place to edit names, pictures, links and prices. */
+(function () {
+  var site = "https://nusaracommerce-commit.github.io/";
+  function price(a) {
+    var m = (a.textContent || "").match(/\$([0-9]+(?:\.[0-9]+)?)\s*$/);
+    return m ? m[1] : null;
+  }
+  var items = [];
+  document.querySelectorAll("article.card").forEach(function (card) {
+    var name = card.querySelector("h3"), img = card.querySelector("img"), desc = card.querySelector(".body > p");
+    if (!name) return;
+    var offers = [];
+    card.querySelectorAll(".buy a.btn").forEach(function (a) {
+      var p = price(a);
+      if (!p) return;
+      offers.push({
+        "@type": "Offer",
+        "url": a.href,
+        "price": p,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {"@type": "Organization", "name": a.classList.contains("etsy") ? "Etsy" : "Gumroad"}
+      });
+    });
+    var section = card.closest("section");
+    var h2 = section && section.querySelector("h2");
+    var product = {
+      "@type": "Product",
+      "name": name.textContent.trim(),
+      "image": img ? img.src : undefined,
+      "description": desc ? desc.textContent.trim() : undefined,
+      "category": h2 ? h2.textContent.trim() : undefined,
+      "brand": {"@type": "Brand", "name": "NusaraCommerce"},
+      "url": site + (section ? "#" + section.id : "")
+    };
+    if (offers.length) product.offers = offers;
+    items.push({"@type": "ListItem", "position": items.length + 1, "item": product});
+  });
+  if (!items.length) return;
+  var s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", "name": "NusaraCommerce printables", "itemListElement": items});
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>

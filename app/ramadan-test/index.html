@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Ramadan day by day</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="build" content="cc5a2ef6f771">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="build" content="792c2da08b8f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ramadan">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
@@ -19,11 +19,11 @@ button{font:700 20px system-ui;width:100%;min-height:58px;border:0;border-radius
 (async()=>{const $=i=>document.getElementById(i),say=t=>{$('m').textContent=t},K='ramadan-day-by-day-code',norm=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const get=()=>{try{return localStorage.getItem(K)||''}catch(e){return''}},put=t=>{try{t?localStorage.setItem(K,t):localStorage.removeItem(K)}catch(e){}};
 if(!self.DecompressionStream||!self.crypto?.subtle||!CSS.supports('height','1dvh')){say('This browser is too old for the app. Please update your device or use a newer browser (iPhone and iPad need iOS 16.4 or later).');return}
-let data;const load=async()=>{if(data)return data;$('p').hidden=false;const r=await fetch('app.bin?v=b07270de4bcb');if(!r.ok)throw Error('net');const n=+r.headers.get('content-length')||11e6,R=r.body.getReader(),A=[];let k=0;for(;;){const{done,value}=await R.read();if(done)break;A.push(value);k+=value.length;$('p').value=Math.min(1,k/n)}data=new Uint8Array(await new Blob(A).arrayBuffer());$('p').hidden=true;return data};
+let data;const load=async()=>{if(data)return data;$('p').hidden=false;const r=await fetch('app.bin?v=6631b2983388');if(!r.ok)throw Error('net');const n=+r.headers.get('content-length')||11e6,R=r.body.getReader(),A=[];let k=0;for(;;){const{done,value}=await R.read();if(done)break;A.push(value);k+=value.length;$('p').value=Math.min(1,k/n)}data=new Uint8Array(await new Blob(A).arrayBuffer());$('p').hidden=true;return data};
 const open=async code=>{say('Opening the app. The first time takes a little longer.');let d;try{d=await load()}catch(e){$('p').hidden=true;say('The app could not be loaded. Check the internet and try again.');return false}
  let z;try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},b,{name:'AES-GCM',length:256},false,['decrypt']);z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(e){say('That code did not work. Please check it and try again.');return false}
  const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();put(code);
- try{const c=await caches.open('rdd-b07270de4bcb'),u='app.bin?v=b07270de4bcb';if(!await c.match(u))await c.put(u,new Response(d))}catch(e){}
+ try{const c=await caches.open('rdd-6631b2983388'),u='app.bin?v=6631b2983388';if(!await c.match(u))await c.put(u,new Response(d))}catch(e){}
  document.open();document.write(h);document.close();return true};
 const url=()=>{let c='';try{c=norm(decodeURIComponent(location.hash.slice(1)))}catch(e){}return c};
 const ask=()=>{$('f').hidden=false;$('c').focus()};

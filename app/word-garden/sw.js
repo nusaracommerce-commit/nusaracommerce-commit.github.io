@@ -1,5 +1,5 @@
 // Keeps the app on the device, so it opens without internet. The folder's own files only
-const V='wg-426d0ec19f7b';
+const V='wg-95609554500e';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(['./','icon.png'].map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wg-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope)||e.request.cache==='no-store')return;

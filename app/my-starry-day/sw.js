@@ -1,5 +1,5 @@
 // Keeps the app on the device, so it opens without internet. The folder's own files only
-const V='mps-34573b8a6e25';
+const V='mps-33588ce55d90';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(['./','icon.png'].map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mps-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
